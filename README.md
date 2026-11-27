@@ -1,3 +1,7 @@
+[![make.fun badge](https://make.fun/badge/make-the-ai-judge-feel-thankful-20261127-1600.svg)](https://make.fun/bounty/make-the-ai-judge-feel-thankful-20261127-1600)
+[![rank badge](https://make.fun/badge/make-the-ai-judge-feel-thankful-20261127-1600/Gading123-alt/make-the-ai-judge-feel-thankful/rank.svg)](https://make.fun/bounty/make-the-ai-judge-feel-thankful-20261127-1600)
+[![reward badge](https://make.fun/badge/make-the-ai-judge-feel-thankful-20261127-1600/Gading123-alt/make-the-ai-judge-feel-thankful/reward.svg)](https://make.fun/bounty/make-the-ai-judge-feel-thankful-20261127-1600)
+
 # Make the AI judge feel thankful
 
 [![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-FF3C8E)](https://make.fun/bounty/make-the-ai-judge-feel-thankful-20261127-1600)
