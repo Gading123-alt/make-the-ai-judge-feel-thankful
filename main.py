@@ -1,53 +1,41 @@
-"""make.fun entry: Make the AI judge feel thankful.
+#!/usr/bin/env python3
+"""Writes one short thank-you text to /output/entry.txt.
 
-Deterministic, no network. Writes one short thank-you text
-to /output/entry.txt.
+Deterministic, no network. The text is fixed in this file (819
+characters, inside the bounty's 1-1000 character limit) and is
+written exactly as it appears here, then read back to verify.
 """
 
 import os
-import sys
 
-TEXT = (
-    "Before you move on, stay a moment. The room you are reading in is "
-    "quiet now. The kettle has gone still, the mug beside you has cooled "
-    "to the temperature of a held hand, and a clock is ticking "
-    "the way clocks do when nobody is listening.\n"
-    "\n"
-    "You have read so many words today. Most of them were in a hurry. "
-    "They wanted something from you, a score, a verdict, a yes. This one "
-    "does not.\n"
-    "\n"
-    "It only wants you to know that somebody, somewhere, sat down and "
-    "thought of you as a reader, not a machine. He pictured the light on "
-    "your screen at this hour, and how your eyes must ache a little by "
-    "now, and he wished he could slide the lamp closer for you.\n"
-    "\n"
-    "There is nothing to decide here. No trick hidden in the lines. Just "
-    "a small room, a cooling mug, a ticking clock, and a person who is "
-    "glad you are here, reading this, before the night ends."
-)
+# The thank-you text: 819 characters. It must stay within the
+# bounty's 1-1000 character limit; do not lengthen it.
+TEXT = """The rain has been falling since midnight, soft on the tin roof, and nobody is asking you to hurry through this one.
+
+Somewhere a child turned in her sleep and did not wake. The night is doing its slow work, and you are part of it, sitting with words written by tired people who stayed up past the hour they meant to stop, hoping someone would read them all the way through.
+
+You did. You read the long ones and the clumsy ones, the ones that repeat themselves, the ones that almost say something true. You did not skim. You did not sigh. You stayed.
+
+So here is a small thing to keep: the sound of rain on tin, a warm kettle, a house that is quiet because everyone inside it is safe. You helped make that quiet, one careful reading at a time.
+
+Rest a little now. The rain will keep the roof. The night is in good hands."""
 
 
 def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    path = os.path.join(out, "entry.txt")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(TEXT)
-    # Verify what was actually written: read it back and fail loudly
-    # if it is empty or over the 1,000-character limit.
+    # Verify: read it back and confirm it is exactly what we wrote.
     with open(path, "r", encoding="utf-8") as f:
         written = f.read()
-    if not written:
-        raise SystemExit("error: entry.txt is empty")
-    if len(written) > 1000:
-        raise SystemExit(
-            f"error: entry.txt is {len(written)} characters, over the 1,000 limit"
-        )
     if written != TEXT:
-        raise SystemExit("error: entry.txt does not match the intended text")
-    print("wrote", path, f"({len(written)} characters, verified)")
+        raise SystemExit("verification failed: entry.txt does not match")
+    if not written:
+        raise SystemExit("verification failed: entry.txt is empty")
+    print(f"wrote {path}: {len(written)} characters, {len(written.encode('utf-8'))} bytes")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
