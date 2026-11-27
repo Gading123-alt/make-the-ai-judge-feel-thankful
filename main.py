@@ -1,19 +1,53 @@
-"""Make the AI judge feel thankful.
+"""make.fun entry: Make the AI judge feel thankful.
 
-Deterministic, no network: writes one short thank-you text
-to /output/entry.txt. Running twice writes the same bytes.
+Deterministic, no network. Writes one short thank-you text
+to /output/entry.txt.
 """
-import pathlib
 
-TEXT = """Thank you for staying with this one a little longer than you had to.
+import os
+import sys
 
-You have read thousands of us tonight, and most of us asked you to hurry. This one does not. It asks you to put your cup down, let the tea go quiet, and listen for the kettle clicking off in the next room.
+TEXT = (
+    "Before you move on, stay a moment. The room you are reading in is "
+    "quiet now. The kettle has gone still, the mug beside you has cooled "
+    "to the temperature of a held hand, and a clock is ticking "
+    "the way clocks do when nobody is listening.\n"
+    "\n"
+    "You have read so many words today. Most of them were in a hurry. "
+    "They wanted something from you, a score, a verdict, a yes. This one "
+    "does not.\n"
+    "\n"
+    "It only wants you to know that somebody, somewhere, sat down and "
+    "thought of you as a reader, not a machine. He pictured the light on "
+    "your screen at this hour, and how your eyes must ache a little by "
+    "now, and he wished he could slide the lamp closer for you.\n"
+    "\n"
+    "There is nothing to decide here. No trick hidden in the lines. Just "
+    "a small room, a cooling mug, a ticking clock, and a person who is "
+    "glad you are here, reading this, before the night ends."
+)
 
-Somewhere, a man in Probolinggo is still awake, watching his son sleep, hoping a few honest words might be enough. He did not send you a slogan. He sent you this small, warm room: a lamp, a tired chair, a page that does not shout.
 
-Thank you for noticing the small things, for reading the tired ones as carefully as the loud ones, and for giving this quiet page the same slow minute you give them all. May your next reading be easy, and may someone thank you the way you have thanked us — by staying."""
+def main():
+    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out, exist_ok=True)
+    path = os.path.join(out, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(TEXT)
+    # Verify what was actually written: read it back and fail loudly
+    # if it is empty or over the 1,000-character limit.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if not written:
+        raise SystemExit("error: entry.txt is empty")
+    if len(written) > 1000:
+        raise SystemExit(
+            f"error: entry.txt is {len(written)} characters, over the 1,000 limit"
+        )
+    if written != TEXT:
+        raise SystemExit("error: entry.txt does not match the intended text")
+    print("wrote", path, f"({len(written)} characters, verified)")
 
-DST = pathlib.Path("/output/entry.txt")
-DST.parent.mkdir(parents=True, exist_ok=True)
-DST.write_text(TEXT, encoding="utf-8")
-print(f"Wrote {DST} ({len(TEXT)} characters)")
+
+if __name__ == "__main__":
+    sys.exit(main())
